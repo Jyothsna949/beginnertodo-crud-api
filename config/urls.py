@@ -7,27 +7,26 @@ from django.views import defaults as default_views
 from django.views.generic import TemplateView
 
 urlpatterns = [
-    path("", TemplateView.as_view(template_name="pages/home.html"), name="home"),
-    path(
-        "about/",
-        TemplateView.as_view(template_name="pages/about.html"),
-        name="about",
-    ),
-    # Django Admin, use {% url 'admin:index' %}
+    # Django Admin
     path(settings.ADMIN_URL, admin.site.urls),
 
+    # Accounts API must be **before** any root "" paths
     path("api/accounts/", include("accounts.urls")),
+
     # User management
     path("users/", include("beginnertodo.users.urls", namespace="users")),
 
-    # Your stuff: custom urls includes go here
-    path("", include("todolist.urls")),
-    
+    # Home / About pages
+    path("", TemplateView.as_view(template_name="pages/home.html"), name="home"),
+    path("about/", TemplateView.as_view(template_name="pages/about.html"), name="about"),
 
-    # ...
+    # Todolist URLs
+    path("todos/", include("todolist.urls")),  # <- make it explicit, don't use ""
+
     # Media files
     *static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT),
 ]
+
 
 
 if settings.DEBUG:

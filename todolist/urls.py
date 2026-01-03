@@ -7,7 +7,7 @@ from .views import TodoViewSet
 router = DefaultRouter()
 
 # Register the TodoViewSet with the router
-router.register(r'todos', TodoViewSet, basename='todo')
+router.register(r'', TodoViewSet, basename='todo')
 
 # Include the router URLs in the app's URL patterns
 urlpatterns = [
